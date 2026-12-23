@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Moon-Free Nights</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self'">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f3ea,#0c1512);--ink:light-dark(#1b2a24,#ece7d8);--line:light-dark(#d6d0bf,#2b3b34);--go:light-dark(#b3440f,#f08a45)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,sans-serif}
+main{max-width:860px;margin:auto;padding:28px 16px}
+h1{margin:0 0 6px;display:flex;gap:12px;align-items:center}
+form{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:20px 0}
+label{display:grid;gap:4px;font-size:15px}
+input,button{font:inherit;padding:9px 11px;border:1px solid var(--line);border-radius:6px;background:transparent;color:inherit;box-sizing:border-box}
+input{width:9.5em}button{background:var(--go);color:light-dark(#fff,#0c1512);border:0;cursor:pointer}
+.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+.best td{font-weight:700}
+</style>
+</head>
+<body><main>
+<h1><img src="img/stars.svg" width="44" height="44" alt="">Moon-Free Nights</h1>
+<p>Enter a place and see how many dark, moon-free hours each Saturday has. Everything runs in this page. Nothing you type is sent anywhere.</p>
+<form id="f">
+<label>Latitude<input id="lat" type="number" step="any" min="-66" max="66" value="36.5" required></label>
+<label>Longitude<input id="lon" type="number" step="any" min="-180" max="180" value="-117.1" required></label>
+<label>Saturdays to show<input id="n" type="number" min="1" max="52" value="12" required></label>
+<button>Show Nights</button>
+</form>
+<div class="wrap"><table><thead><tr><th>Saturday</th><th>Dark Hours</th><th>Moon Lit</th><th>Milky Way Core Up</th></tr></thead><tbody id="out" aria-live="polite"></tbody></table></div>
+<p>The hours do not account for clouds, hills or town lights. The top nights are in bold.</p>
+</main>
+<script src="vendor/suncalc.js"></script><script src="moonfree.js"></script><script src="page.js"></script>
+</body></html>

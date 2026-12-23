@@ -2,6 +2,8 @@
 
 Find the darkest nights to go stargazing. Type in a spot, and this small page shows how many hours each Saturday night is truly dark, with the sun well down and the moon out of the way. It also shows when the Milky Way's bright core is up.
 
+**Why the moon matters:** a bright moon washes out faint stars the same way town lights do. You can drive hours to a dark campground, land on a full moon and barely see the Milky Way. The moon's timing shifts every month, so the good weekends move around. This finds them for you.
+
 It's the same math behind the [stargazing calendar on Wildgoer](https://wildgoer.com/stars/), where you can pick a state or city instead of typing coordinates.
 
 ## <img src="img/moon.svg" width="26" alt=""> Best Saturdays of 2027 in Death Valley
@@ -22,6 +24,8 @@ It's the same math behind the [stargazing calendar on Wildgoer](https://wildgoer
 | <img src="img/moons/12.svg" width="24" alt="Moon 2% lit"> | December 25 | 11.2 | 2% | No |
 
 Worked out with this code for 36.5, -117.1. It's the Saturday with the most dark hours in each month. Other places in the lower 48 will be close, though not exact.
+
+**How to read it:** more dark hours is better, and less moon is better. If you want the bright, photogenic part of the Milky Way, pick a night with a time in the last column. That's roughly March through September. Winter nights are longer, with sharp stars and Orion, but the core stays below the horizon.
 
 ## <img src="img/lantern.svg" width="26" alt=""> Try It
 
@@ -52,6 +56,19 @@ It checks every 10 minutes through the night and keeps the longest dark stretch.
 | <img src="img/tent.svg" width="20" alt=""> | [index.html](index.html) and [page.js](page.js) | The page you open |
 | <img src="img/search.svg" width="20" alt=""> | [test.js](test.js) | Checks a known new moon and full moon: `node test.js` |
 | <img src="img/moon.svg" width="20" alt=""> | [vendor/suncalc.js](vendor/suncalc.js) | Sun and moon positions, by Vladimir Agafonkin |
+
+## Use It in Your Own Code
+
+```js
+globalThis.SunCalc = require('./vendor/suncalc.js');
+require('./moonfree.js');
+
+// Around noon in the West on that date, then latitude and longitude
+const n = MoonFree.night(new Date(Date.UTC(2027, 5, 5, 19)), 36.5, -117.1);
+console.log(n.dark, n.moon, n.core);
+```
+
+`dark` is the longest dark stretch (start, end and hours), `moon` is how much of the moon is lit from 0 to 1, and `core` is when the Milky Way's core is up. `dark` is empty when there's no window.
 
 ## <img src="img/binoc.svg" width="26" alt=""> What It Can't See
 
